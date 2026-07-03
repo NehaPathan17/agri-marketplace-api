@@ -1,0 +1,28 @@
+---
+openapi: 3.0.1
+info:
+  title: Agriculture Marketplace API
+  version: v1
+paths:
+  "/api/v1/login":
+    post:
+      summary: Login User
+      tags:
+      - Authentication
+      parameters: []
+      responses:
+        '200':
+          description: Login Successful
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                phone:
+                  type: string
+                  example: '9999999999'
+              required:
+              - phone
+servers:
+- url: http://localhost:3000
