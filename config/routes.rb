@@ -18,6 +18,8 @@ Rails.application.routes.draw do
 
       get "me",
           to: "users#me"
+      
+      resources :categories
 
     end
   end

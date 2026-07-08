@@ -3,6 +3,16 @@ openapi: 3.0.1
 info:
   title: Agriculture Marketplace API
   version: v1
+servers:
+- url: http://localhost:3000
+components:
+  securitySchemes:
+    Bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+- Bearer: []
 paths:
   "/api/v1/login":
     post:
@@ -24,5 +34,115 @@ paths:
                   example: '9999999999'
               required:
               - phone
-servers:
-- url: http://localhost:3000
+  "/api/v1/categories":
+    get:
+      summary: List Categories
+      tags:
+      - Categories
+      parameters:
+      - name: page
+        in: query
+        required: false
+        description: Page Number
+        schema:
+          type: integer
+      - name: per_page
+        in: query
+        required: false
+        description: Records Per Page
+        schema:
+          type: integer
+      - name: search
+        in: query
+        required: false
+        description: Search Category
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Categories Found
+    post:
+      summary: Create Category
+      tags:
+      - Categories
+      security:
+      - Bearer: []
+      parameters: []
+      responses:
+        '201':
+          description: Category Created
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: Vegetables
+                description:
+                  type: string
+                  example: Fresh Vegetables
+                image_url:
+                  type: string
+                  example: vegetables.png
+                display_order:
+                  type: integer
+                  example: 1
+                is_active:
+                  type: boolean
+                  example: true
+              required:
+              - name
+  "/api/v1/categories/{id}":
+    get:
+      summary: Show Category
+      tags:
+      - Categories
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Category Found
+    patch:
+      summary: Update Category
+      tags:
+      - Categories
+      security:
+      - Bearer: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Updated Successfully
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+    delete:
+      summary: Delete Category
+      tags:
+      - Categories
+      security:
+      - Bearer: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      responses:
+        '204':
+          description: Deleted Successfully

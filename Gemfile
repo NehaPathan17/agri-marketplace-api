@@ -50,6 +50,8 @@ group :development, :test do
 
   gem 'jwt'
 
+end
+
 gem 'bcrypt'
 
 gem 'rack-cors'
@@ -72,4 +74,6 @@ gem 'sidekiq'
 
 gem 'redis'
 
-end
+
+
+

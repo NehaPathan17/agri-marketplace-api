@@ -17,16 +17,35 @@ RSpec.configure do |config|
   config.openapi_specs = {
     'v1/swagger.yaml' => {
       openapi: '3.0.1',
+
       info: {
         title: 'Agriculture Marketplace API',
         version: 'v1'
       },
-      paths: {},
+
       servers: [
         {
           url: 'http://localhost:3000'
         }
-      ]
+      ],
+
+      components: {
+        securitySchemes: {
+          Bearer: {
+            type: :http,
+            scheme: :bearer,
+            bearerFormat: :JWT
+          }
+        }
+      },
+
+      security: [
+        {
+          Bearer: []
+        }
+      ],
+
+      paths: {}
     }
   }
 

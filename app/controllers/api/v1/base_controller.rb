@@ -11,12 +11,17 @@ module Api
 
       def authenticate_user!
 
-        token = request.headers["Authorization"]
+        puts "========================"
+        puts request.headers["Authorization"]
+        puts "========================"
 
-        unless token.present?
+        auth_header = request.headers["Authorization"]
+
+        unless auth_header.present?
           return render_unauthorized
         end
 
+        token = auth_header.split(' ').last
         decoded_token = JwtService.decode(token)
 
         unless decoded_token
@@ -26,8 +31,19 @@ module Api
         @current_user =
           User.find_by(id: decoded_token["user_id"])
 
-        render_unauthorized unless current_user
+        return render_unauthorized unless @current_user
 
+      end
+
+      private
+
+      def authorize_admin!
+        unless current_user.admin?
+          render json: {
+            success: false,
+            message: "Only Admin can perform this action."
+          }, status: :forbidden
+        end
       end
 
       def render_unauthorized
