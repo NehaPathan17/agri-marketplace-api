@@ -26,3 +26,34 @@ User.create!(
   is_active: true,
   city: "Nagpur"
 )
+
+admin = User.find_or_create_by!(phone: "9999999999") do |user|
+  user.name = "Admin"
+  user.role = :admin
+  user.city = "Nagpur"
+end
+
+category = Category.find_or_create_by!(name: "Vegetables") do |cat|
+  cat.description = "Fresh Vegetables"
+  cat.is_active = true
+end
+
+Product.find_or_create_by!(slug: "fresh-tomato") do |product|
+  product.name = "Fresh Tomato"
+  product.description = "Fresh Organic Tomato"
+  product.category = category
+  product.user = admin
+  product.price = 40
+  product.discount_price = 35
+  product.stock = 100
+  product.quantity = 1
+  product.unit = "kg"
+  product.image_url = "https://example.com/tomato.jpg"
+  product.city = "Nagpur"
+  product.latitude = 21.1458
+  product.longitude = 79.0882
+  product.is_available = true
+  product.is_featured = true
+  product.is_organic = true
+end
+
