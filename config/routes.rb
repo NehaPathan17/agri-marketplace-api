@@ -21,6 +21,13 @@ Rails.application.routes.draw do
       
       resources :categories
 
+      resources :products do
+        resources :images,
+                  controller: "product_images",
+                  only: [:destroy]
+      end
+
+
     end
   end
 

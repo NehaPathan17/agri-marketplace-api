@@ -55,6 +55,10 @@ module Api
 
       end
 
+      def paginate(scope)
+        scope.page(params[:page]).per(params[:per_page] || 10)
+      end
+
     end
 
   end

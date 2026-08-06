@@ -1,5 +1,6 @@
 class ProductSerializer < ActiveModel::Serializer
-  attributes :id
+  include Rails.application.routes.url_helpers
+  attributes :id,
              :name,
              :slug,
              :description,
@@ -8,7 +9,7 @@ class ProductSerializer < ActiveModel::Serializer
              :stock,
              :quantity,
              :unit,
-             :image_url,
+             :images,
              :city,
              :latitude,
              :longitude,
@@ -18,4 +19,19 @@ class ProductSerializer < ActiveModel::Serializer
 
   belongs_to :category
   belongs_to :user
+
+  def images
+    return [] unless object.images.attached?
+
+    object.images.map do |image|
+      {
+        id: image.id,
+        filename: image.filename.to_s,
+        content_type: image.content_type,
+        byte_size: image.byte_size,
+        url: rails_blob_url(image)
+      }
+    end
+  end
+  
 end

@@ -1,9 +1,12 @@
 class Product < ApplicationRecord
   belongs_to :category
   belongs_to :user
+  has_many_attached :images
+  validate :validate_images
 
   validates :name,
-            presence: true
+            presence: true, 
+            uniqueness: true
 
   validates :slug,
             presence: true,
@@ -45,5 +48,55 @@ class Product < ApplicationRecord
 
   scope :price_high_to_low,
         -> { order(price: :desc) }
+
+  private
+
+  ALLOWED_TYPES = %w[
+    image/jpeg
+    image/jpg
+    image/png
+    image/webp
+  ].freeze
+
+  MAX_IMAGE_SIZE = 5.megabytes
+
+  MAX_IMAGES = 5
+
+  def validate_images
+
+    return unless images.attached?
+
+    if images.count > MAX_IMAGES
+
+      errors.add(
+        :images,
+        "maximum #{MAX_IMAGES} images allowed"
+      )
+
+    end
+
+    images.each do |image|
+
+      unless ALLOWED_TYPES.include?(image.content_type)
+
+        errors.add(
+          :images,
+          "#{image.filename} has invalid format"
+        )
+
+      end
+
+      if image.byte_size > MAX_IMAGE_SIZE
+
+        errors.add(
+          :images,
+          "#{image.filename} exceeds 5 MB"
+        )
+
+      end
+
+    end
+
+  end
 
 end
